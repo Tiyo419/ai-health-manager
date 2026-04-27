@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create:*)",
+      "Bash(pip3 install:*)",
+      "Bash(python3:*)",
+      "Bash(chmod +x:*)",
+      "Bash(echo \"Backend started with PID: $!\")",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(npm run:*)",
+      "Bash(echo \"Frontend started with PID: $!\")",
+      "Bash(lsof -ti:8000)",
+      "Bash(echo \"   后端: http://localhost:8000 \\(PID: $\\(lsof -ti:8000 2>/dev/null || echo 'unknown'\\)\\)\")",
+      "Bash(lsof -ti:5173)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/agents/health_advisor/nodes/task_executor.py'\\).read\\(\\)\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('app/agents/health_advisor/nodes/task_executor.py'\\).read\\(\\)\\); print\\('语法检查通过！'\\)\")",
+      "Bash(python:*)",
+      "Bash(ls -la /Users/xiatian/Documents/github/summer2/AI健康管家/ai-health-manager-backend/*.log)",
+      "Bash(find . -name \"*.pyc\" -delete)",
+      "Bash(find . -name \"__pycache__\" -type d -exec rm -rf {} +)",
+      "Bash(pkill -9 -f uvicorn)",
+      "Bash(find . -type d -name \"__pycache__\" -exec rm -rf {} +)",
+      "Bash(pkill -9 -f python)",
+      "Bash(curl -s http://localhost:8000/api/v1/chat/suggestions)",
+      "Bash(curl -X POST http://localhost:8000/api/v1/chat/send -H 'Content-Type: application/x-www-form-urlencoded' -d 'message=你好&session_id=test123')",
+      "Bash(pkill -f uvicorn)",
+      "Bash(npm install:*)",
+      "Bash(npx vue-tsc:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(python test_nutrition_agent.py)",
+      "Bash(/Library/Frameworks/Python.framework/Versions/3.11/bin/python3:*)"
+    ]
+  }
+}

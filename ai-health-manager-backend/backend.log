@@ -1,0 +1,30 @@
+INFO:     Will watch for changes in these directories: ['/Users/xiatian/Documents/github/summer2/AI健康管家/ai-health-manager-backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [37768] using WatchFiles
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/requests/__init__.py:113: RequestsDependencyWarning: urllib3 (2.6.3) or chardet (7.4.0.post2)/charset_normalizer (3.4.4) doesn't match a supported version!
+  warnings.warn(
+INFO:     Started server process [37771]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+Failed to load profile for user anonymous: 'NoneType' object has no attribute 'execute'
+Failed to load long-term memory: 'NoneType' object has no attribute 'execute'
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/sklearn/feature_extraction/text.py:526: UserWarning: The parameter 'token_pattern' will not be used since 'tokenizer' is not None'
+  warnings.warn(
+Building prefix dict from the default dictionary ...
+Loading model from cache /var/folders/83/ym2d8hwx269c055qrj_mjhxr0000gn/T/jieba.cache
+Loading model cost 0.251 seconds.
+Prefix dict has been built successfully.
+Follow-up question generation failed: 'list' object has no attribute 'get'
+Error in send_message: 1 validation error for SendMessageResponse
+safety_flag
+  Input should be a valid string [type=string_type, input_value={'is_urgent': False, 'ris..., 'recommendations': []}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/string_type
+🚀 Starting AI Health Manager API...
+📚 API Documentation: http://localhost:8000/docs
+
+INFO:     127.0.0.1:49388 - "POST /api/v1/chat/send HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [37771]
+INFO:     Stopping reloader process [37768]

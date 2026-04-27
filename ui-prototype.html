@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI健康管家 - UI原型</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .prototype-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(375px, 1fr));
+            gap: 30px;
+        }
+
+        .phone-frame {
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 375px;
+            margin: 0 auto;
+        }
+
+        .phone-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        .phone-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .phone-content {
+            height: 600px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        /* 聊天界面样式 */
+        .chat-container {
+            padding: 15px;
+        }
+
+        .suggested-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .suggested-questions span {
+            background: #e8f4f8;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .message {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: #52c41a;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin: 0 10px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.ai .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e8e8e8;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .chat-input-area {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 10px 15px;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .upload-btn, .send-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .upload-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid #d9d9d9;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        /* 健康档案样式 */
+        .health-profile {
+            padding: 15px;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+            color: white;
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .profile-id {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .health-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .health-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .health-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .health-card.steps .health-card-icon { background: #e6f7ff; }
+        .health-card.sleep .health-card-icon { background: #f6ffed; }
+        .health-card.heart .health-card-icon { background: #fff2f0; }
+        .health-card.weight .health-card-icon { background: #f9f0ff; }
+
+        .health-card-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .health-card-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .action-btn-icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .action-btn-text {
+            font-size: 12px;
+        }
+
+        /* 数据导入页面样式 */
+        .import-page {
+            padding: 15px;
+        }
+
+        .import-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .import-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .upload-area {
+            border: 2px dashed #d9d9d9;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .upload-hint {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .template-download {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .template-title {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .template-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .template-btn {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: #999;
+            margin: 20px 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .tab-item.active {
+            color: #667eea;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+            margin-bottom: 2px;
+        }
+
+        .tab-text {
+            font-size: 10px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI健康管家 - H5 UI原型图</h1>
+
+        <div class="prototype-grid">
+            <!-- 聊天界面 -->
+            <div class="phone-frame">
+                <div class="phone-header">
+                    <div class="phone-title">AI健康助手</div>
+                </div>
+                <div class="phone-content">
+                    <div class="chat-container">
+                        <!-- 推荐问题 -->
+                        <div class="suggested-questions">
+                            <span>🍎 分析我的饮食</span>
+                            <span>🏃 今日运动建议</span>
+                            <span>😴 改善睡眠质量</span>
+                            <span>🌤️ 空气质量查询</span>
+                        </div>
+
+                        <!-- AI欢迎消息 -->
+                        <div class="message ai">
+                            <div class="message-avatar">AI</div>
+                            <div class="message-content">
+                                你好！我是你的AI健康管家 💪<br>
+                                我可以帮你：<br>
+                                • 解答健康相关问题<br>
+                                • 分析饮食营养<br>
+                                • 提供运动建议<br>
+                                • 评估环境健康风险<br>
+                                有什么可以帮你的吗？
+                            </div>
+                        </div>
+
+                        <!-- 用户消息示例 -->
+                        <div class="message user">
+                            <div class="message-avatar">我</div>
+                            <div class="message-content">
+                                我今天走了8000步，睡眠质量一般，有什么建议吗？
+                            </div>
+                        </div>
+
+                        <!-- AI回复 -->
+                        <div class="message ai">
+                            <div class="message-avatar">AI</div>
+                            <div class="message-content">
+                                📊 根据你的数据：<br>
+                                • 步数：8000步（良好，已达标）<br>
+                                • 睡眠：需要关注<br><br>
+                                💡 建议：<br>
+                                1. 保持当前运动量<br>
+                                2. 睡前1小时避免屏幕<br>
+                                3. 尝试冥想助眠<br>
+                                需要更详细的睡眠分析吗？
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 输入区域 -->
+                    <div class="chat-input-area">
+                        <button class="upload-btn">📎</button>
+                        <input type="text" class="chat-input" placeholder="输入消息或上传图片...">
+                        <button class="send-btn">➤</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 健康档案页面 -->
+            <div class="phone-frame">
+                <div class="phone-header">
+                    <div class="phone-title">健康档案</div>
+                </div>
+                <div class="phone-content">
+                    <div class="health-profile">
+                        <!-- 用户信息 -->
+                        <div class="profile-header">
+                            <div class="profile-avatar">👤</div>
+                            <div class="profile-name">健康用户</div>
+                            <div class="profile-id">ID: user123456</div>
+                        </div>
+
+                        <!-- 健康数据卡片 -->
+                        <div class="health-cards">
+                            <div class="health-card steps">
+                                <div class="health-card-icon">👟</div>
+                                <div class="health-card-value">8,520</div>
+                                <div class="health-card-label">今日步数</div>
+                            </div>
+                            <div class="health-card sleep">
+                                <div class="health-card-icon">🌙</div>
+                                <div class="health-card-value">7.5h</div>
+                                <div class="health-card-label">昨晚睡眠</div>
+                            </div>
+                            <div class="health-card heart">
+                                <div class="health-card-icon">❤️</div>
+                                <div class="health-card-value">72</div>
+                                <div class="health-card-label">静息心率</div>
+                            </div>
+                            <div class="health-card weight">
+                                <div class="health-card-icon">⚖️</div>
+                                <div class="health-card-value">--</div>
+                                <div class="health-card-label">体重(kg)</div>
+                            </div>
+                        </div>
+
+                        <!-- 操作按钮 -->
+                        <div class="section-title">数据管理</div>
+                        <div class="action-buttons">
+                            <div class="action-btn">
+                                <div class="action-btn-icon">📁</div>
+                                <div class="action-btn-text">导入数据</div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-btn-icon">📊</div>
+                                <div class="action-btn-text">查看趋势</div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-btn-icon">⚙️</div>
+                                <div class="action-btn-text">设置</div>
+                            </div>
+                        </div>
+
+                        <!-- 最近记录 -->
+                        <div class="section-title">最近记录</div>
+                        <div class="import-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-weight: 600;">步数数据导入</span>
+                                <span style="color: #52c41a; font-size: 12px;">✓ 成功</span>
+                            </div>
+                            <div style="font-size: 12px; color: #999;">
+                                2024-01-15 14:30 · 30条记录
+                            </div>
+                        </div>
+                        <div class="import-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-weight: 600;">睡眠数据导入</span>
+                                <span style="color: #52c41a; font-size: 12px;">✓ 成功</span>
+                            </div>
+                            <div style="font-size: 12px; color: #999;">
+                                2024-01-15 14:32 · 7条记录
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据导入页面 -->
+            <div class="phone-frame">
+                <div class="phone-header">
+                    <div class="phone-title">数据导入</div>
+                </div>
+                <div class="phone-content">
+                    <div class="import-page">
+                        <!-- 上传区域 -->
+                        <div class="import-card">
+                            <div class="import-title">📤 上传健康数据</div>
+                            <div class="upload-area">
+                                <div class="upload-icon">📁</div>
+                                <div class="upload-text">点击或拖拽文件到此处</div>
+                                <div class="upload-hint">支持 CSV、JSON 格式</div>
+                            </div>
+                            <div class="template-download">
+                                <div class="template-title">📋 下载导入模板</div>
+                                <div class="template-btns">
+                                    <button class="template-btn">运动数据模板</button>
+                                    <button class="template-btn">睡眠数据模板</button>
+                                    <button class="template-btn">心率数据模板</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title">导入记录</div>
+
+                        <!-- 导入记录列表 -->
+                        <div class="import-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-weight: 600;">steps_2024_01.csv</span>
+                                <span style="color: #52c41a; font-size: 12px;">✓ 导入成功</span>
+                            </div>
+                            <div style="font-size: 12px; color: #999; margin-bottom: 8px;">
+                                数据类型: 运动步数 | 记录数: 30 | 2024-01-15 14:30
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button style="padding: 4px 12px; border: 1px solid #d9d9d9; background: white; border-radius: 4px; font-size: 12px; cursor: pointer;">查看详情</button>
+                                <button style="padding: 4px 12px; border: 1px solid #ff4d4f; background: white; color: #ff4d4f; border-radius: 4px; font-size: 12px; cursor: pointer;">撤销导入</button>
+                            </div>
+                        </div>
+
+                        <div class="import-card">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                <span style="font-weight: 600;">sleep_data.json</span>
+                                <span style="color: #ff4d4f; font-size: 12px;">✗ 导入失败</span>
+                            </div>
+                            <div style="font-size: 12px; color: #999; margin-bottom: 8px;">
+                                数据类型: 睡眠数据 | 记录数: 0 | 2024-01-15 14:32
+                            </div>
+                            <div style="font-size: 12px; color: #ff4d4f; margin-bottom: 8px;">
+                                错误信息: JSON格式错误，缺少必要字段 "sleep_duration"
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button style="padding: 4px 12px; border: 1px solid #d9d9d9; background: white; border-radius: 4px; font-size: 12px; cursor: pointer;">下载错误报告</button>
+                                <button style="padding: 4px 12px; border: 1px solid #667eea; background: #667eea; color: white; border-radius: 4px; font-size: 12px; cursor: pointer;">重新导入</button>
+                            </div>
+                        </div>
+
+                        <div style="height: 80px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

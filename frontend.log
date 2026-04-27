@@ -1,0 +1,22 @@
+
+> ai-health-manager-frontend@0.0.0 dev
+> vite
+
+20:00:56 [vite] (client) Re-optimizing dependencies because vite config has changed
+Port 5173 is in use, trying another one...
+
+  VITE v8.0.8  ready in 482 ms
+
+  ➜  Local:   http://localhost:5174/
+  ➜  Network: use --host to expose
+  ➜  Vue DevTools: Open http://localhost:5174/__devtools__/ as a separate window
+  ➜  Vue DevTools: Press Option(⌥)+Shift(⇧)+D in App to toggle the Vue DevTools
+21:15:27 [vite] vite.config.ts changed, restarting server...
+21:15:27 [vite] (client) Re-optimizing dependencies because vite config has changed
+21:15:27 [vite] server restarted.
+23:45:07 [vite] changed tsconfig file detected: /Users/xiatian/Documents/github/summer2/AI健康管家/ai-health-manager-frontend/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+23:45:07 [vite] (client) page reload index.html
+23:45:07 [vite] vite.config.ts changed, restarting server...
+23:45:07 [vite] server restarted.
+23:56:14 [vite] changed tsconfig file detected: /Users/xiatian/Documents/github/summer2/AI健康管家/ai-health-manager-frontend/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+23:56:14 [vite] (client) page reload index.html
