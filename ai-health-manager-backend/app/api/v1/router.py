@@ -2,11 +2,12 @@
 
 from fastapi import APIRouter
 
-from app.api.v1 import agents, chat_routes
+from app.api.v1 import agents, auth_routes, chat_routes
 
 router = APIRouter(prefix="/v1")
 
 # Include routers
+router.include_router(auth_routes.router, tags=["auth"])
 router.include_router(chat_routes.router, prefix="/chat", tags=["chat"])
 router.include_router(agents.router, tags=["agents"])
 

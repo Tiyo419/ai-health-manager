@@ -7,7 +7,6 @@ This module provides API endpoints for:
 """
 
 import logging
-from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -16,6 +15,7 @@ from app.agents.environment import EnvironmentAgent, EnvironmentState
 from app.agents.exercise import ExerciseAgent, ExerciseState
 from app.agents.nutrition import NutritionAgent, NutritionState
 from app.api.deps import get_current_user
+from app.models.user import User
 
 logger = logging.getLogger(__name__)
 
@@ -81,7 +81,7 @@ class ExercisePlanResponse(BaseModel):
 @router.post("/nutrition/analyze", response_model=NutritionAnalyzeResponse)
 async def analyze_nutrition(
     request: NutritionAnalyzeRequest,
-    current_user: Any = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ) -> NutritionAnalyzeResponse:
     """Analyze food nutrition and provide dietary recommendations.
 
@@ -96,13 +96,11 @@ async def analyze_nutrition(
     try:
         logger.info(f"[nutrition/analyze] Analyzing: {request.description[:50]}...")
 
-        # Create agent
         agent = NutritionAgent()
 
-        # Create state
         state = NutritionState(
             user_message=request.description,
-            user_id=request.user_id or getattr(current_user, 'id', 'anonymous'),
+            user_id=request.user_id or current_user.id,
         )
 
         # Process
@@ -118,10 +116,10 @@ async def analyze_nutrition(
         )
 
     except Exception as e:
-        logger.error(f"[nutrition/analyze] Error: {e}")
+        logger.error(f"[nutrition/analyze] Error: {e}", exc_info=True)
         return NutritionAnalyzeResponse(
             success=False,
-            response=f"分析失败: {str(e)}",
+            response="分析失败，请稍后重试",
         )
 
 
@@ -130,7 +128,7 @@ async def analyze_nutrition(
 @router.post("/environment/query", response_model=EnvironmentQueryResponse)
 async def query_environment(
     request: EnvironmentQueryRequest,
-    current_user: Any = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ) -> EnvironmentQueryResponse:
     """Query environment data (air quality, weather) for a location.
 
@@ -148,10 +146,9 @@ async def query_environment(
         # Create agent
         agent = EnvironmentAgent()
 
-        # Create state
         state = EnvironmentState(
             user_message=f"查询{request.location}的环境信息",
-            user_id=getattr(current_user, 'id', 'anonymous'),
+            user_id=current_user.id,
             location_query=request.location,
         )
 
@@ -178,10 +175,10 @@ async def query_environment(
         )
 
     except Exception as e:
-        logger.error(f"[environment/query] Error: {e}")
+        logger.error(f"[environment/query] Error: {e}", exc_info=True)
         return EnvironmentQueryResponse(
             success=False,
-            response=f"查询失败: {str(e)}",
+            response="查询失败，请稍后重试",
         )
 
 
@@ -190,7 +187,7 @@ async def query_environment(
 @router.post("/exercise/plan", response_model=ExercisePlanResponse)
 async def create_exercise_plan(
     request: ExercisePlanRequest,
-    current_user: Any = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
 ) -> ExercisePlanResponse:
     """Create a personalized exercise plan.
 
@@ -211,7 +208,7 @@ async def create_exercise_plan(
         # Create state
         state = ExerciseState(
             user_message=f"我想要{request.goal}，适合{request.fitness_level}，{request.time_minutes}分钟",
-            user_id=request.user_id or getattr(current_user, 'id', 'anonymous'),
+            user_id=request.user_id or current_user.id,
         )
 
         # Set additional state properties
@@ -233,8 +230,8 @@ async def create_exercise_plan(
         )
 
     except Exception as e:
-        logger.error(f"[exercise/plan] Error: {e}")
+        logger.error(f"[exercise/plan] Error: {e}", exc_info=True)
         return ExercisePlanResponse(
             success=False,
-            response=f"创建计划失败: {str(e)}",
+            response="创建计划失败，请稍后重试",
         )
